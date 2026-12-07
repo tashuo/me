@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title class="lang-switch" data-zh="Yaming · 全栈工程师" data-en="Yaming · Full Stack Engineer">Yaming · Full Stack Engineer</title>
-  <meta name="description" content="Yaming — Full Stack & DevOps Engineer. Building high-performance, scalable, cloud-native systems." />
+  <title class="lang-switch" data-zh="Yaming · 独立开发者" data-en="Yaming · Indie Developer">Yaming · Indie Developer</title>
+  <meta name="description" content="Yaming is an indie developer building products people actually use: Fizz Data Exchange, FlyerHunt, LingoMate, EarsOnMe and more." />
   <meta name="theme-color" content="#05070d" />
-  <meta property="og:title" content="Yaming · Full Stack Engineer" />
-  <meta property="og:description" content="Building high-performance, scalable, cloud-native systems." />
+  <link rel="canonical" href="https://www.yaming.dev/" />
+  <meta property="og:title" content="Yaming · Indie Developer" />
+  <meta property="og:description" content="Products people actually use: everyday tools for life in Canada, Chinese-language communities and a few AI apps." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.yaming.dev/" />
+  <meta property="og:image" content="https://www.yaming.dev/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Yaming, indie developer, with screenshots of Fizz Data Exchange, FlyerHunt and LingoMate" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1020'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='56' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
   <link rel="alternate" type="application/atom+xml" href="https://blog.yaming.dev/atom.xml" title="Yaming's blog" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +29,6 @@
       --bg:#030712;              /* gray-950  page base       */
       --bg-alt:#0a1020;          /* alternating section       */
       --card:#111827;            /* gray-900  cards / panels  */
-      --card-2:#0d1424;          /* terminal interior         */
       --surface:rgba(255,255,255,.03);
       --surface-2:rgba(255,255,255,.06);
       --line:#1f2937;            /* gray-800                  */
@@ -119,131 +124,46 @@
 
     /* ==================== hero ==================== */
     .hero{padding-top:72px;padding-bottom:56px;overflow:hidden}
-    .hero-pattern{
-      position:absolute;inset:0;opacity:.038;pointer-events:none;
-      background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.6' opacity='.9'%3E%3Cpath d='M18 22l-8 8 8 8M42 22l8 8-8 8M28 44l6-24'/%3E%3Cpath d='M96 30h20M96 38h12'/%3E%3Cpath d='M140 20c-6 0-6 4-6 8s0 8-6 8c6 0 6 4 6 8s0 8 6 8'/%3E%3Cpath d='M30 96c-6 0-6 4-6 8s0 8-6 8c6 0 6 4 6 8s0 8 6 8'/%3E%3Cpath d='M78 100l-8 8 8 8M102 100l8 8-8 8'/%3E%3Cpath d='M136 104h22M136 112h14M136 120h18'/%3E%3Cpath d='M22 152h18M52 152h26M92 152h14'/%3E%3Cpath d='M124 146l14 14M138 146l-14 14'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat:repeat;background-size:150px 150px;
-      mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 25%,transparent 78%);
-      -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 25%,transparent 78%);
-    }
     .hero-inner{display:flex;flex-direction:column;align-items:center;gap:44px}
     .hero-copy{width:100%;text-align:center}
-    .greet{color:var(--acc);font-size:clamp(17px,2.4vw,22px);font-weight:600;font-family:var(--mono)}
-    h1.name{margin-top:8px;font-family:var(--mono);font-size:clamp(38px,7vw,60px);font-weight:700;letter-spacing:-.03em;color:var(--fg)}
+    .greet{color:var(--acc);font-size:clamp(17px,2.4vw,22px);font-weight:600}
+    h1.name{margin-top:8px;font-size:clamp(40px,7.4vw,64px);font-weight:800;letter-spacing:-.035em;color:var(--fg)}
     .role{margin-top:12px;font-family:var(--mono);font-size:clamp(14px,2vw,18px);color:var(--fg-dim);min-height:1.5em}
     .role .caret{display:inline-block;width:.55ch;background:var(--acc);color:transparent;animation:blink 1s steps(1) infinite}
     @keyframes blink{50%{opacity:0}}
     .lede{margin:22px auto 0;max-width:600px;font-size:17px;color:var(--fg-dim);line-height:1.75}
     .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:30px}
 
-    /* ---- workspace scene ---- */
-    .scene-wrap{width:100%;max-width:880px;margin:0 auto;position:relative}
-    .scene{position:relative;width:100%;aspect-ratio:16/10}
+    /* ---- product showcase ---- */
+    .showcase{position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:10/3.4}
     .blob{position:absolute;top:0;width:min(46%,340px);aspect-ratio:1;border-radius:50%;filter:blur(72px);pointer-events:none}
     .blob.l{left:-4%;background:var(--blob-1)}
     .blob.r{right:-4%;background:var(--blob-2)}
-    /* --- desk with a travelling neon rim --- */
-    .desk{
-      position:absolute;left:2%;right:2%;bottom:-14px;height:26%;
-      border-radius:12px;background:#090f1d;
+    .frame{
+      position:absolute;display:flex;flex-direction:column;overflow:hidden;
+      background:var(--card);border:1px solid var(--line-strong);border-radius:12px;
+      box-shadow:0 30px 70px -24px rgba(0,0,0,.85);transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .3s;
     }
-    .desk::before{
-      content:'';position:absolute;inset:-3px;border-radius:12px;
-      background:linear-gradient(45deg,
-        rgba(0,255,255,.75), rgba(168,85,247,.75), rgba(57,211,83,.75),
-        rgba(250,204,21,.75), rgba(0,255,255,.75)) 0 0/200% 100%;
-      animation:moveGlow 6s linear infinite;
-      filter:blur(.5px);
-    }
-    .desk::after{
-      content:'';position:absolute;inset:1px;border-radius:11px;
-      background:linear-gradient(160deg,#0d1424,#090f1d 60%,#070c18);
-    }
-    @keyframes moveGlow{to{background-position:200% center}}
-
-    /* --- glowing LED dots --- */
-    .led{
-      position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc-2);z-index:3;
-      animation:ledGlow 2s ease-in-out infinite alternate;
-    }
-    .led.b{background:#22d3ee;animation-delay:.6s}
-    .led.c{background:#a855f7;animation-delay:1.2s}
-    @keyframes ledGlow{
-      from{filter:drop-shadow(0 0 2px currentColor);opacity:.65}
-      to{filter:drop-shadow(0 0 9px var(--acc-2));opacity:1}
-    }
-
-    /* --- coffee mug with rising steam --- */
-    .mug{position:absolute;right:6%;bottom:-4px;width:34px;z-index:3}
-    .mug .cup{
-      height:26px;border-radius:3px 3px 8px 8px;
-      background:linear-gradient(180deg,#374151,#1f2937);
-      border:1px solid #4b5563;position:relative;
-    }
-    .mug .cup::after{
-      content:'';position:absolute;right:-9px;top:5px;width:9px;height:12px;
-      border:2px solid #4b5563;border-left:0;border-radius:0 8px 8px 0;
-    }
-    .steam{position:absolute;left:0;right:0;bottom:26px;height:22px}
-    .steam i{
-      position:absolute;bottom:0;width:3px;height:12px;border-radius:2px;
-      background:rgba(255,255,255,.5);filter:blur(2px);
-      animation:steamRise 2.6s ease-out infinite;
-    }
-    .steam i:nth-child(1){left:7px;animation-delay:0s}
-    .steam i:nth-child(2){left:15px;animation-delay:.8s}
-    .steam i:nth-child(3){left:23px;animation-delay:1.5s}
-    @keyframes steamRise{
-      0%{opacity:.35;transform:translateY(0) scale(1)}
-      100%{opacity:0;transform:translateY(-20px) scale(1.5)}
-    }
-    .monitor{
-      position:absolute;top:0;left:50%;transform:translateX(-50%);width:78%;aspect-ratio:16/10;
-      background:var(--card-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;
-      box-shadow:0 30px 70px -24px rgba(0,0,0,.85);display:flex;flex-direction:column;
-    }
-    .monitor::after{
-      content:'';position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);
-      width:22%;height:16px;background:var(--line-strong);border-radius:0 0 4px 4px;
-    }
-    .win-bar{
-      display:flex;align-items:center;gap:8px;padding:8px 12px;flex-shrink:0;
-      border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);
-      font-family:var(--mono);font-size:10.5px;color:var(--fg-faint);
+    .frame img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;object-position:50% 0}
+    .frame-bar{
+      display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);
+      font-family:var(--mono);font-size:11px;color:var(--fg-faint);
     }
     .tl{display:flex;gap:5px;margin-right:6px}
     .tl span{width:9px;height:9px;border-radius:50%}
     .tl span:nth-child(1){background:#ff5f57}.tl span:nth-child(2){background:#febc2e}.tl span:nth-child(3){background:#28c840}
-    .term-body{flex:1;padding:12px 14px;font-family:var(--mono);font-size:clamp(7px,1.02vw,11.5px);line-height:1.7;color:#c7d0e2;overflow:hidden}
-    .fetch{display:flex;gap:14px;align-items:flex-start}
-    .fetch pre{margin:0;color:var(--acc-2);font-size:.86em;line-height:1.15;white-space:pre}
-    .fl{white-space:nowrap;opacity:0}
-    .fl.show{opacity:1;animation:lineIn .3s ease both}
-    @keyframes lineIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-    .fk{color:var(--acc-2);display:inline-block;min-width:8.5em;font-weight:500}
-    .fu{color:var(--mint)}
-    .rule{color:#3f4a63}
-    .cmd .p{color:var(--mint)}.cmd .c{color:var(--acc)}
-
-    .laptop{
-      position:absolute;right:-2%;bottom:2%;width:46%;
-      background:var(--card-2);border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;
-      box-shadow:0 24px 60px -20px rgba(0,0,0,.85);
-    }
-    .code-body{padding:10px 12px;font-family:var(--mono);font-size:clamp(6px,.85vw,10px);line-height:1.75;overflow:hidden}
-    .code-body pre{margin:0;white-space:pre;color:#c7d0e2}
-    .kw{color:#c084fc}.st{color:#39d353}.fn{color:#60a5fa}.pr{color:#7dd3fc}.nu{color:#fbbf24}.cm{color:#6b7280;font-style:italic}.op{color:#9ca3af}
-    .note{
-      position:absolute;padding:7px 9px;border-radius:3px;font-family:var(--mono);font-size:9px;line-height:1.35;
-      color:#3a3320;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);transform:rotate(-6deg);width:74px;
-    }
-    .note.a{background:#fde68a;left:5%;top:12%}
-    .note.b{background:#a5f3fc;left:2.5%;top:36%;transform:rotate(5deg)}
+    .frame:hover{border-color:var(--acc)}
+    .frame.main{left:50%;top:0;width:60%;z-index:3;transform:translateX(-50%)}
+    .frame.main:hover{transform:translateX(-50%) translateY(-6px)}
+    .frame.side{top:16%;width:42%;z-index:1}
+    .frame.side.l{left:0;transform:rotate(-3deg)}
+    .frame.side.r{right:0;transform:rotate(3deg)}
+    .frame.side.l:hover{transform:rotate(-3deg) translateY(-6px)}
+    .frame.side.r:hover{transform:rotate(3deg) translateY(-6px)}
     @media(max-width:720px){
-      .desk,.note,.laptop,.mug,.led{display:none}
-      .monitor{position:static;transform:none;width:100%}
-      .monitor::after{display:none}
-      .scene{aspect-ratio:auto}
+      .showcase{aspect-ratio:auto}
+      .frame.side{display:none}
+      .frame.main,.frame.main:hover{position:relative;left:auto;width:100%;transform:none}
     }
 
     /* ==================== marquee strip ==================== */
@@ -262,8 +182,8 @@
     /* ==================== section heading ==================== */
     .sec-head{text-align:center;margin-bottom:56px}
     .sec-head h2{
-      display:inline-block;position:relative;font-family:var(--mono);font-weight:700;
-      font-size:clamp(24px,3.6vw,36px);color:var(--fg);margin-bottom:4px;
+      display:inline-block;position:relative;font-weight:800;letter-spacing:-.02em;
+      font-size:clamp(26px,3.8vw,38px);color:var(--fg);margin-bottom:4px;
     }
     .sec-head h2 .a{color:var(--acc)}
     .sec-head h2::after{content:'';position:absolute;left:0;bottom:-8px;width:100%;height:4px;background:var(--acc);opacity:.7;border-radius:2px}
@@ -327,7 +247,7 @@
 
     /* ==================== cta band ==================== */
     .band{text-align:center;max-width:720px;margin:0 auto}
-    .band h2{font-family:var(--mono);font-size:clamp(24px,3.6vw,34px);font-weight:700}
+    .band h2{font-size:clamp(26px,3.8vw,36px);font-weight:800;letter-spacing:-.02em}
     .band h2 .a{color:var(--acc)}
     .band p{margin-top:16px;color:var(--fg-dim);font-size:16px}
     .band .row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:30px}
@@ -476,8 +396,7 @@
 
     @media(prefers-reduced-motion:reduce){
       [data-anim],[data-anim].shown{opacity:1;animation:none!important}
-      .marquee-track,.tech.pop,.neon-desk,.neon-desk::before,.led,.steam i{animation:none!important}
-      .fl{opacity:1}
+      .marquee-track,.tech.pop{animation:none!important}
     }
   </style>
 </head>
@@ -488,10 +407,10 @@
       <nav class="nav">
         <a href="#top" class="brand"><span class="mark">Y</span><span>yaming<span class="dim">.dev</span></span></a>
         <div class="nav-links">
-          <a class="nav-link" href="#about"><span class="lang-switch" data-zh="关于" data-en="About">About</span></a>
-          <a class="nav-link" href="#stack"><span class="lang-switch" data-zh="技术栈" data-en="Stack">Stack</span></a>
           <a class="nav-link" href="#projects"><span class="lang-switch" data-zh="项目" data-en="Projects">Projects</span></a>
           <a class="nav-link" href="#extensions"><span class="lang-switch" data-zh="插件" data-en="Extensions">Extensions</span></a>
+          <a class="nav-link" href="#about"><span class="lang-switch" data-zh="关于" data-en="About">About</span></a>
+          <a class="nav-link" href="#stack"><span class="lang-switch" data-zh="技术栈" data-en="Stack">Stack</span></a>
           <a class="nav-link" href="#blog"><span class="lang-switch" data-zh="博客" data-en="Blog">Blog</span></a>
           <a class="nav-link" href="#contact"><span class="lang-switch" data-zh="联系" data-en="Contact">Contact</span></a>
           <span class="nav-sep"></span>
@@ -502,10 +421,10 @@
         </div>
       </nav>
       <div class="mobile-menu" id="mmenu">
-        <a href="#about" onclick="closeMenu()"><span class="lang-switch" data-zh="关于" data-en="About">About</span></a>
-        <a href="#stack" onclick="closeMenu()"><span class="lang-switch" data-zh="技术栈" data-en="Stack">Stack</span></a>
         <a href="#projects" onclick="closeMenu()"><span class="lang-switch" data-zh="项目" data-en="Projects">Projects</span></a>
         <a href="#extensions" onclick="closeMenu()"><span class="lang-switch" data-zh="插件" data-en="Extensions">Extensions</span></a>
+        <a href="#about" onclick="closeMenu()"><span class="lang-switch" data-zh="关于" data-en="About">About</span></a>
+        <a href="#stack" onclick="closeMenu()"><span class="lang-switch" data-zh="技术栈" data-en="Stack">Stack</span></a>
         <a href="#blog" onclick="closeMenu()"><span class="lang-switch" data-zh="博客" data-en="Blog">Blog</span></a>
         <a href="#contact" onclick="closeMenu()"><span class="lang-switch" data-zh="联系" data-en="Contact">Contact</span></a>
       </div>
@@ -513,17 +432,16 @@
 
     <!-- ==================== HERO ==================== -->
     <section class="hero" id="top">
-      <div class="hero-pattern"></div>
       <div class="container">
         <div class="hero-inner">
           <div class="hero-copy">
-            <h2 class="greet" data-anim="up" data-delay="100"><span class="lang-switch" data-zh="Hello World! 我是" data-en="Hello World! I'm">Hello World! I'm</span></h2>
+            <h2 class="greet" data-anim="up" data-delay="100"><span class="lang-switch" data-zh="你好，我是" data-en="Hi, I'm">Hi, I'm</span></h2>
             <h1 class="name" data-anim="up" data-delay="200">Yaming</h1>
             <div class="role" data-anim="up" data-delay="300"><span id="typed"></span><span class="caret">_</span></div>
             <p class="lede" data-anim="up" data-delay="400">
               <span class="lang-switch"
-                data-zh="十年工程经验，专注高并发系统架构、性能优化与云原生交付 —— 从数据库到 CI/CD，把复杂系统做得稳定、可扩展、跑得快。"
-                data-en="Ten years of engineering. I design high-concurrency architectures, tune performance down to the query, and ship cloud-native systems that stay fast, stable and easy to scale.">
+                data-zh="我做给真实用户用的产品：加拿大的本地生活工具、中文社区，还有几款 AI 应用。十年工程经验，从想法到上线一个人完成。"
+                data-en="I build products people actually use — everyday tools for life in Canada, Chinese-language communities and a few AI apps. Ten years of engineering, taken from idea to launch on my own.">
               </span>
             </p>
             <div class="hero-cta" data-anim="up" data-delay="500">
@@ -538,175 +456,21 @@
             </div>
           </div>
 
-          <!-- workspace scene -->
-          <div class="scene-wrap" data-anim="zoom" data-delay="600">
-            <div class="scene">
-              <div class="blob l"></div>
-              <div class="blob r"></div>
-              <div class="desk"></div>
-              <span class="led"   style="left:8%;bottom:6%"></span>
-              <span class="led b" style="left:14%;bottom:6%"></span>
-              <span class="led c" style="left:20%;bottom:6%"></span>
-              <div class="mug">
-                <div class="steam"><i></i><i></i><i></i></div>
-                <div class="cup"></div>
-              </div>
-
-              <div class="monitor">
-                <div class="win-bar">
-                  <span class="tl"><span></span><span></span><span></span></span>
-                  <span>yaming@dev — zsh</span>
-                </div>
-                <div class="term-body">
-                  <div class="cmd fl" data-i="0"><span class="p">➜</span> <span class="c">~</span> neofetch</div>
-                  <div class="fetch" style="margin-top:6px">
-                    <pre> ██╗   ██╗
- ╚██╗ ██╔╝
-  ╚████╔╝
-   ╚██╔╝
-    ██║
-    ╚═╝</pre>
-                    <div class="fetch-info" id="fetch-info" style="min-width:0;flex:1"></div>
-                  </div>
-                  <div class="cmd fl" data-i="99" style="margin-top:8px"><span class="p">➜</span> <span class="c">~</span> <span id="tail"></span></div>
-                </div>
-              </div>
-
-              <div class="laptop">
-                <div class="win-bar">
-                  <span class="tl"><span></span><span></span><span></span></span>
-                  <span>profile.ts</span>
-                </div>
-                <div class="code-body">
-<pre><span class="cm">// who you're hiring</span>
-<span class="kw">export const</span> <span class="pr">yaming</span> <span class="op">=</span> {
-  <span class="pr">role</span>: <span class="st">'Full Stack &amp; DevOps'</span>,
-  <span class="pr">years</span>: <span class="nu">10</span>,
-  <span class="pr">edge</span>: <span class="st">'Cloudflare'</span>,
-  <span class="pr">shipping</span>: <span class="kw">true</span>,
-} <span class="kw">as const</span>;
-
-<span class="kw">const</span> <span class="fn">build</span> <span class="op">=</span> (<span class="pr">i</span>) <span class="op">=&gt;</span> <span class="fn">ship</span>(<span class="fn">design</span>(<span class="pr">i</span>));</pre>
-                </div>
-              </div>
-
-              <div class="note a">git commit<br>-m "干就完了"</div>
-              <div class="note b">TODO:<br>ship it 🚀</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TECH STRIP ==================== -->
-    <div class="strip"><div class="marquee-track" id="marquee"></div></div>
-
-    <!-- ==================== ABOUT ==================== -->
-    <section id="about">
-      <div class="container">
-        <div class="sec-head" data-anim="down">
-          <h2><span class="lang-switch" data-zh="关于" data-en="About">About</span> <span class="a lang-switch" data-zh="我" data-en="Me">Me</span></h2>
-          <p>
-            <span class="lang-switch"
-              data-zh="热爱干净的代码、稳定的系统和还没被解决的难题。十年时间大部分花在把复杂的东西做简单上。"
-              data-en="A developer who cares about clean code, systems that stay up, and problems nobody has solved yet. Ten years mostly spent making complicated things simple.">
-            </span>
-          </p>
-        </div>
-
-        <div class="about-cols">
-          <!-- GitHub profile card -->
-          <div class="card" data-anim="left" data-delay="100">
-            <div class="gh-head">
-              <img id="gh-avatar" src="https://avatars.githubusercontent.com/u/4208782?v=4" alt="Yaming" loading="lazy" />
-              <div class="who">
-                <b>Yaming</b>
-                <span>@tashuo</span>
-              </div>
-              <a class="icon-btn gh-link" href="https://github.com/tashuo" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </a>
-            </div>
-            <div class="card-body">
-              <p>
-                <span class="lang-switch"
-                  data-zh="资深全栈工程师，擅长构建高并发、高性能、可扩展的应用系统。在数据库优化、微服务架构与 DevOps 落地上有大量实战积累，同时精通前端工程化，能够端到端交付流畅的产品体验。"
-                  data-en="Senior full-stack engineer building high-concurrency, high-performance and scalable systems. Deep hands-on background in database optimization, microservice architecture and DevOps, paired with modern front-end engineering.">
-                </span>
-              </p>
-              <p>
-                <span class="lang-switch"
-                  data-zh="近两年重心放在 AI 产品上，用大模型接口做真正能上线的东西 —— TimeSpeaker 就是其中一个。"
-                  data-en="Lately my focus is AI products — wiring LLM APIs into things that actually ship. TimeSpeaker is one of them.">
-                </span>
-              </p>
-              <div class="gh-stats">
-                <div class="gh-stat"><b id="gh-repos">88</b><span class="lang-switch" data-zh="仓库" data-en="Repositories">Repositories</span></div>
-                <div class="gh-stat"><b id="gh-stars">—</b><span class="lang-switch" data-zh="收获 Star" data-en="Stars Earned">Stars Earned</span></div>
-                <div class="gh-stat"><b id="gh-years">13</b><span class="lang-switch" data-zh="年 GitHub 龄" data-en="Years on GitHub">Years on GitHub</span></div>
-              </div>
-              <div class="gh-chart" id="gh-chart">
-                <div class="lbl lang-switch" data-zh="贡献热力图" data-en="Contribution graph">Contribution graph</div>
-                <img src="https://ghchart.rshah.org/22d3ee/tashuo" alt="GitHub contribution chart" loading="lazy"
-                     onerror="document.getElementById('gh-chart').style.display='none'" />
-              </div>
-            </div>
-          </div>
-
-          <!-- toolbox -->
-          <div class="card" data-anim="right" data-delay="200">
-            <div class="card-body toolbox">
-              <h3><span class="br">&lt;/&gt;</span> <span class="lang-switch" data-zh="我的工具箱" data-en="My Toolbox">My Toolbox</span></h3>
-              <div id="bars"></div>
-              <div class="chips">
-                <span class="chip lang-switch" data-zh="高并发" data-en="High Concurrency">High Concurrency</span>
-                <span class="chip lang-switch" data-zh="微服务" data-en="Microservices">Microservices</span>
-                <span class="chip">DevOps</span>
-                <span class="chip lang-switch" data-zh="云原生" data-en="Cloud Native">Cloud Native</span>
-                <span class="chip lang-switch" data-zh="自动化部署" data-en="CI / CD">CI / CD</span>
-                <span class="chip lang-switch" data-zh="性能优化" data-en="Performance">Performance</span>
-                <span class="chip lang-switch" data-zh="AI 应用" data-en="AI Products">AI Products</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== STACK ==================== -->
-    <section id="stack" class="alt">
-      <div class="container">
-        <div class="sec-head" data-anim="down">
-          <h2><span class="lang-switch" data-zh="技术" data-en="Tech">Tech</span> <span class="a lang-switch" data-zh="栈" data-en="Stack">Stack</span></h2>
-          <p>
-            <span class="lang-switch"
-              data-zh="日常真正在用的东西，按方向分类。不是简历上的关键词堆砌。"
-              data-en="What I actually reach for, grouped by area — not a keyword pile for a résumé.">
-            </span>
-          </p>
-        </div>
-        <div class="stack-tabs" data-anim="up" id="stack-tabs"></div>
-        <div class="stack-grid" id="stack-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== CTA ==================== -->
-    <section>
-      <div class="container">
-        <div class="band" data-anim="up">
-          <h2><span class="lang-switch" data-zh="有想法" data-en="Ready to">Ready to</span> <span class="a lang-switch" data-zh="要落地？" data-en="Collaborate?">Collaborate?</span></h2>
-          <p>
-            <span class="lang-switch"
-              data-zh="从架构设计到上线运维，我可以接手完整链路。也欢迎只是聊聊技术选型。"
-              data-en="From architecture to production ops, I can take the whole chain. Happy to just talk tech choices too.">
-            </span>
-          </p>
-          <div class="row">
-            <a class="btn btn-solid" href="#contact">
-              <span class="lang-switch" data-zh="聊聊看" data-en="Start a conversation">Start a conversation</span>
+          <!-- product showcase -->
+          <div class="showcase" data-anim="zoom" data-delay="500">
+            <div class="blob l"></div>
+            <div class="blob r"></div>
+            <a class="frame side l" href="https://flyers.run2ca.com/en" target="_blank" rel="noopener">
+              <span class="frame-bar"><span class="tl"><span></span><span></span><span></span></span>flyers.run2ca.com</span>
+              <img src="img/projects/flyerhunt.webp" width="1140" height="475" alt="FlyerHunt">
             </a>
-            <a class="btn btn-outline" href="https://github.com/tashuo" target="_blank" rel="noopener">
-              <span class="lang-switch" data-zh="看看代码" data-en="Browse the code">Browse the code</span>
+            <a class="frame side r" href="https://earsonme.com/" target="_blank" rel="noopener">
+              <span class="frame-bar"><span class="tl"><span></span><span></span><span></span></span>earsonme.com</span>
+              <img src="img/projects/earsonme.webp" width="1200" height="500" alt="EarsOnMe">
+            </a>
+            <a class="frame main" href="https://fizz.yaming.dev/" target="_blank" rel="noopener">
+              <span class="frame-bar"><span class="tl"><span></span><span></span><span></span></span>fizz.yaming.dev</span>
+              <img src="img/projects/fizz.webp" width="1200" height="500" alt="Fizz Data Exchange" fetchpriority="high">
             </a>
           </div>
         </div>
@@ -747,15 +511,130 @@
       </div>
     </section>
 
-    <!-- ==================== BLOG ==================== -->
-    <section id="blog" class="alt">
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="alt">
       <div class="container">
         <div class="sec-head" data-anim="down">
-          <h2><span class="lang-switch" data-zh="最新" data-en="Latest">Latest</span> <span class="a lang-switch" data-zh="文章" data-en="Blog Posts">Blog Posts</span></h2>
+          <h2><span class="lang-switch" data-zh="关于" data-en="About">About</span> <span class="a lang-switch" data-zh="我" data-en="Me">Me</span></h2>
           <p>
             <span class="lang-switch"
-              data-zh="踩过的坑和想明白的事，都写在博客里。下面是最近三篇。"
-              data-en="Bugs I've chased and things I've figured out. The three most recent, pulled live from my blog.">
+              data-zh="我喜欢把复杂的东西做简单 —— 不管是背后的系统，还是给普通人用的产品。"
+              data-en="I like making complicated things simple, whether that's the system underneath or the product people actually touch.">
+            </span>
+          </p>
+        </div>
+
+        <div class="about-cols">
+          <!-- GitHub profile card -->
+          <div class="card" data-anim="left" data-delay="100">
+            <div class="gh-head">
+              <img id="gh-avatar" src="https://avatars.githubusercontent.com/u/4208782?v=4" alt="Yaming" loading="lazy" />
+              <div class="who">
+                <b>Yaming</b>
+                <span>@tashuo</span>
+              </div>
+              <a class="icon-btn gh-link" href="https://github.com/tashuo" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+            </div>
+            <div class="card-body">
+              <p>
+                <span class="lang-switch"
+                  data-zh="十年工程经验，做过高并发系统、数据库优化、微服务和 DevOps，也写前端。现在这些经验都用在一件事上：一个人把产品从想法做到上线。"
+                  data-en="Ten years of engineering across high-traffic systems, database tuning, microservices, DevOps and front-end work. These days all of it goes into one thing: taking a product from idea to launch on my own.">
+                </span>
+              </p>
+              <p>
+                <span class="lang-switch"
+                  data-zh="最近在做的有：加拿大本地生活工具（Fizz、FlyerHunt）、中文社区（EarsOnMe、Anyway.），还有 AI 应用（LingoMate、TimeSpeaker）。"
+                  data-en="Lately that means everyday tools for Canada (Fizz, FlyerHunt), Chinese-language communities (EarsOnMe, Anyway.) and AI apps (LingoMate, TimeSpeaker).">
+                </span>
+              </p>
+              <div class="gh-stats">
+                <div class="gh-stat"><b id="gh-repos">88</b><span class="lang-switch" data-zh="仓库" data-en="Repositories">Repositories</span></div>
+                <div class="gh-stat"><b id="gh-stars">—</b><span class="lang-switch" data-zh="收获 Star" data-en="Stars Earned">Stars Earned</span></div>
+                <div class="gh-stat"><b id="gh-years">13</b><span class="lang-switch" data-zh="年 GitHub 龄" data-en="Years on GitHub">Years on GitHub</span></div>
+              </div>
+              <div class="gh-chart" id="gh-chart">
+                <div class="lbl lang-switch" data-zh="贡献热力图" data-en="Contribution graph">Contribution graph</div>
+                <img src="https://ghchart.rshah.org/22d3ee/tashuo" alt="GitHub contribution chart" loading="lazy"
+                     onerror="document.getElementById('gh-chart').style.display='none'" />
+              </div>
+            </div>
+          </div>
+
+          <!-- toolbox -->
+          <div class="card" data-anim="right" data-delay="200">
+            <div class="card-body toolbox">
+              <h3><span class="br">&lt;/&gt;</span> <span class="lang-switch" data-zh="我的工具箱" data-en="My Toolbox">My Toolbox</span></h3>
+              <div id="bars"></div>
+              <div class="chips">
+                <span class="chip lang-switch" data-zh="高并发" data-en="High Concurrency">High Concurrency</span>
+                <span class="chip lang-switch" data-zh="微服务" data-en="Microservices">Microservices</span>
+                <span class="chip">DevOps</span>
+                <span class="chip lang-switch" data-zh="云原生" data-en="Cloud Native">Cloud Native</span>
+                <span class="chip lang-switch" data-zh="自动化部署" data-en="CI / CD">CI / CD</span>
+                <span class="chip lang-switch" data-zh="性能优化" data-en="Performance">Performance</span>
+                <span class="chip lang-switch" data-zh="AI 应用" data-en="AI Products">AI Products</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECH STRIP ==================== -->
+    <div class="strip"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- ==================== STACK ==================== -->
+    <section id="stack">
+      <div class="container">
+        <div class="sec-head" data-anim="down">
+          <h2><span class="lang-switch" data-zh="技术" data-en="Tech">Tech</span> <span class="a lang-switch" data-zh="栈" data-en="Stack">Stack</span></h2>
+          <p>
+            <span class="lang-switch"
+              data-zh="日常真正在用的东西，按方向分类。不是简历上的关键词堆砌。"
+              data-en="What I actually reach for, grouped by area — not a keyword pile for a résumé.">
+            </span>
+          </p>
+        </div>
+        <div class="stack-tabs" data-anim="up" id="stack-tabs"></div>
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="alt">
+      <div class="container">
+        <div class="band" data-anim="up">
+          <h2><span class="lang-switch" data-zh="用过之后，" data-en="Tried one?">Tried one?</span> <span class="a lang-switch" data-zh="说说你的想法" data-en="Tell me what you think.">Tell me what you think.</span></h2>
+          <p>
+            <span class="lang-switch"
+              data-zh="这些产品都是我一个人在做，每一条反馈我都会看。哪里好用、哪里别扭，都欢迎告诉我。"
+              data-en="Each of these is built by one person, so every piece of feedback gets read. Tell me what works and what doesn't.">
+            </span>
+          </p>
+          <div class="row">
+            <a class="btn btn-solid" href="#projects">
+              <span class="lang-switch" data-zh="去试试" data-en="Try the products">Try the products</span>
+            </a>
+            <a class="btn btn-outline" href="#contact">
+              <span class="lang-switch" data-zh="给我反馈" data-en="Send feedback">Send feedback</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOG ==================== -->
+    <section id="blog">
+      <div class="container">
+        <div class="sec-head" data-anim="down">
+          <h2><span class="lang-switch" data-zh="技术" data-en="From the">From the</span> <span class="a lang-switch" data-zh="笔记" data-en="Blog">Blog</span></h2>
+          <p>
+            <span class="lang-switch"
+              data-zh="开发路上踩过的坑和想明白的事。"
+              data-en="Bugs I've chased and things I've figured out along the way.">
             </span>
           </p>
         </div>
@@ -778,8 +657,8 @@
           <h2><span class="lang-switch" data-zh="联系" data-en="Get in">Get in</span> <span class="a lang-switch" data-zh="我" data-en="Touch">Touch</span></h2>
           <p>
             <span class="lang-switch"
-              data-zh="架构咨询、系统重构，还是从 0 到 1 的产品开发 —— 随时找我。"
-              data-en="Architecture consulting, system refactors, or a product from zero to one — reach out any time.">
+              data-zh="产品建议、用着出了问题，或者只是想打个招呼 —— 都可以在这里找到我。"
+              data-en="An idea for a product, something that broke, or just saying hi — here's where to find me.">
             </span>
           </p>
         </div>
@@ -800,10 +679,10 @@
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3z"/></svg></span>
               <span><b class="lang-switch" data-zh="代表作品" data-en="Featured product">Featured product</b><span>fizz.yaming.dev</span></span>
             </a>
-            <div class="cinfo">
-              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <span><b class="lang-switch" data-zh="响应时间" data-en="Response time">Response time</b><span class="lang-switch" data-zh="通常 24 小时内" data-en="Usually within 24h">Usually within 24h</span></span>
-            </div>
+            <a class="cinfo" href="https://blog.yaming.dev/atom.xml" target="_blank" rel="noopener">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/></svg></span>
+              <span><b class="lang-switch" data-zh="订阅更新" data-en="Follow along">Follow along</b><span class="lang-switch" data-zh="博客 RSS" data-en="Blog RSS feed">Blog RSS feed</span></span>
+            </a>
           </div>
         </div>
       </div>
@@ -817,8 +696,8 @@
             <a href="#top" class="brand"><span class="mark">Y</span><span>yaming<span class="dim">.dev</span></span></a>
             <p>
               <span class="lang-switch"
-                data-zh="全栈 & DevOps 工程师。做能上线、扛得住、跑得快的系统。"
-                data-en="Full Stack & DevOps Engineer. Systems that ship, hold up under load, and stay fast.">
+                data-zh="独立开发者。做给真实用户用的产品。"
+                data-en="Indie developer. Building products people actually use.">
               </span>
             </p>
             <div class="foot-soc">
@@ -836,10 +715,10 @@
 
           <div class="foot-col">
             <h4><span class="lang-switch" data-zh="导航" data-en="Navigate">Navigate</span></h4>
-            <a href="#about"><span class="lang-switch" data-zh="关于我" data-en="About">About</span></a>
-            <a href="#stack"><span class="lang-switch" data-zh="技术栈" data-en="Tech Stack">Tech Stack</span></a>
             <a href="#projects"><span class="lang-switch" data-zh="项目" data-en="Projects">Projects</span></a>
             <a href="#extensions"><span class="lang-switch" data-zh="浏览器插件" data-en="Extensions">Extensions</span></a>
+            <a href="#about"><span class="lang-switch" data-zh="关于我" data-en="About">About</span></a>
+            <a href="#stack"><span class="lang-switch" data-zh="技术栈" data-en="Tech Stack">Tech Stack</span></a>
             <a href="#blog"><span class="lang-switch" data-zh="博客" data-en="Blog">Blog</span></a>
             <a href="#contact"><span class="lang-switch" data-zh="联系我" data-en="Contact">Contact</span></a>
           </div>
@@ -1236,17 +1115,9 @@
 
     /* ---------------- language ---------------- */
     var ROLES = {
-      en: ['Full Stack Engineer', 'DevOps Engineer', 'AI Product Builder', 'Open Source Enthusiast'],
-      zh: ['全栈工程师', 'DevOps 工程师', 'AI 产品开发者', '开源爱好者']
+      en: ['Indie Developer', 'Product Engineer', 'Full Stack Engineer'],
+      zh: ['独立开发者', '产品工程师', '全栈工程师']
     };
-    var FETCH = {
-      en: [['OS','macOS · Debian'],['Host','yaming.dev'],['Uptime','10+ years'],['Shell','zsh · Neovim'],
-           ['Languages','Go · TS · PHP'],['Frameworks','Next.js · NestJS'],['Cloud','Cloudflare · Docker'],['AI','GPT · Claude · Gemini']],
-      zh: [['系统','macOS · Debian'],['主机','yaming.dev'],['运行时长','10+ 年'],['终端','zsh · Neovim'],
-           ['语言','Go · TS · PHP'],['框架','Next.js · NestJS'],['云 / 运维','Cloudflare · Docker'],['AI','GPT · Claude · Gemini']]
-    };
-    var TAIL = { en: 'echo "let\'s build something"', zh: 'echo "一起做点东西"' };
-
     var currentLang = 'en';
     try { currentLang = localStorage.getItem('lang') || 'en'; } catch (e) {}
 
@@ -1262,7 +1133,6 @@
       document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
       document.getElementById('lang-text').textContent = currentLang === 'en' ? 'EN' : '中';
       restartTyping();
-      renderFetch();
     }
     window.toggleLanguage = function () {
       currentLang = currentLang === 'zh' ? 'en' : 'zh';
@@ -1270,40 +1140,7 @@
       updateContent();
     };
 
-    /* ---------------- terminal ---------------- */
-    var info = document.getElementById('fetch-info');
-    var tailEl = document.getElementById('tail');
-    var timers = [];
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function renderFetch() {
-      timers.forEach(clearTimeout); timers = [];
-      var head = 'yaming@yaming.dev';
-      var html = '<div class="fl"><span class="fu">' + head + '</span></div>' +
-                 '<div class="fl"><span class="rule">' + new Array(head.length + 1).join('-') + '</span></div>';
-      FETCH[currentLang].forEach(function (r) {
-        html += '<div class="fl"><span class="fk">' + r[0] + '</span><span>' + r[1] + '</span></div>';
-      });
-      info.innerHTML = html;
-
-      var lines = [document.querySelector('.cmd[data-i="0"]')]
-        .concat([].slice.call(info.querySelectorAll('.fl')));
-      lines.forEach(function (el, i) {
-        if (reduce) { el.classList.add('show'); return; }
-        timers.push(setTimeout(function () { el.classList.add('show'); }, 200 + i * 100));
-      });
-      var last = document.querySelector('.cmd[data-i="99"]');
-      if (reduce) { last.classList.add('show'); tailEl.textContent = TAIL[currentLang]; return; }
-      tailEl.textContent = '';
-      timers.push(setTimeout(function () {
-        last.classList.add('show');
-        var s = TAIL[currentLang], j = 0;
-        (function typeTail() {
-          tailEl.textContent = s.slice(0, ++j);
-          if (j < s.length) timers.push(setTimeout(typeTail, 42));
-        })();
-      }, 200 + lines.length * 100 + 240));
-    }
 
     /* ---------------- role typewriter ---------------- */
     var typed = document.getElementById('typed');
