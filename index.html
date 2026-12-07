@@ -342,10 +342,16 @@
     .pstat{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--acc)}
     .more-head{margin:64px 0 24px;font-size:15px;font-weight:600;color:var(--fg-dim);text-align:center}
     .more-grid{gap:18px}
+    .cover.shot{background:var(--bg-alt)}
+    .cover.shot::before{display:none}
+    .cover.shot img,.mini-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+    .pcard:hover .cover.shot img,.mini:hover .mini-shot img{transform:scale(1.03)}
     .mini{
-      display:flex;gap:14px;align-items:flex-start;padding:18px;background:var(--card);border:1px solid var(--line);
-      border-radius:12px;transition:.28s;
+      display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+      border-radius:12px;overflow:hidden;transition:.28s;
     }
+    .mini-shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+    .mini-row{display:flex;gap:14px;align-items:flex-start;padding:18px}
     .mini:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:var(--shadow)}
     .mini-ic{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
     .mini-ic svg{width:20px;height:20px;color:var(--acc)}
@@ -920,21 +926,21 @@
     }
 
     var PROJECTS = [
-      { url:'https://fizz.yaming.dev/', host:'fizz.yaming.dev', icon:'signal',
+      { url:'https://fizz.yaming.dev/', host:'fizz.yaming.dev', img:'img/projects/fizz.webp', icon:'signal',
         zh:['Fizz 流量互助','为加拿大 Fizz 用户自动配对：流量用不完的人，送给正需要的人。每一步都有进度追踪，有争议时人工审核，完全免费。'],
         en:['Fizz Data Exchange','Pairs Fizz Mobile users in Canada who have data to spare with people who need it. Every step is tracked, disputes get a human review, and it is free.'],
         stat:['已为 90+ 人匹配 260+ GB 流量','260+ GB matched for 90+ people'],
         tags:['Canada','Community','Free'] },
-      { url:'https://flyers.run2ca.com/en', host:'flyers.run2ca.com', icon:'bag',
+      { url:'https://flyers.run2ca.com/en', host:'flyers.run2ca.com', img:'img/projects/flyerhunt.webp', icon:'bag',
         zh:['FlyerHunt 每周优惠','把加拿大 100 多家商家的每周传单优惠汇总到一处，每天更新。按商品搜索、按分类筛选、比价，出门前就知道去哪买最划算。'],
         en:['FlyerHunt','Weekly flyers from 100+ Canadian retailers in one place, updated daily. Search by product, filter by category and compare prices before you head out.'],
         stat:['3 万+ 条在售优惠','30,000+ live deals'],
         tags:['Canada','EN / FR','Shopping'] },
-      { url:'https://lingomate.yaming.dev/', host:'lingomate.yaming.dev', icon:'chat',
+      { url:'https://lingomate.yaming.dev/', host:'lingomate.yaming.dev', img:'img/projects/lingomate.webp', icon:'chat',
         zh:['LingoMate AI 语伴','和 AI 语伴在真实生活场景里对话来学语言：说错了温和纠正，学过的表达自动收进一本越来越厚的短语本。'],
         en:['LingoMate','Learn a language by living it: real-life conversations with an AI partner, gentle corrections, and a phrasebook that grows with you.'],
         tags:['AI','Language learning','Speaking'] },
-      { url:'https://earsonme.com/', host:'earsonme.com', icon:'mic',
+      { url:'https://earsonme.com/', host:'earsonme.com', img:'img/projects/earsonme.webp', icon:'mic',
         zh:['耳朵我的 EarsOnMe','在直播间里和朋友同步收听同一期播客，边听边聊。AI 电台按你的订阅推荐节目，还能和 AI 版的主播聊天。'],
         en:['EarsOnMe','Listen to the same podcast episode with friends in a live room and chat as it plays. An AI radio picks episodes for you, and you can talk with AI versions of the hosts.'],
         stat:['收录 8,000+ 播客、66 万+ 单集','8,000+ podcasts, 660k+ episodes'],
@@ -942,19 +948,19 @@
     ];
 
     var MORE_PROJECTS = [
-      { url:'https://ledger.yaming.dev/', host:'ledger.yaming.dev', icon:'wallet',
+      { url:'https://ledger.yaming.dev/', host:'ledger.yaming.dev', img:'img/projects/ledger.webp', pos:'50% 50%', icon:'wallet',
         zh:['Ledger 记账','给你和家人用的记账工具，简单、快。'],
         en:['Ledger','Simple, fast money tracking for you and your family.'] },
-      { url:'https://timespeaker.com/', host:'timespeaker.com', icon:'spark',
+      { url:'https://timespeaker.com/', host:'timespeaker.com', img:'img/projects/timespeaker.webp', icon:'spark',
         zh:['TimeSpeaker','用文字或语音和 426 位历史人物对话，还有双人辩论和主题课程。'],
         en:['TimeSpeaker','Talk with 426 historical figures by text or voice, with debates and guided courses.'] },
-      { url:'https://anyway.yaming.dev/', host:'anyway.yaming.dev', icon:'pen',
+      { url:'https://anyway.yaming.dev/', host:'anyway.yaming.dev', img:'img/projects/anyway.webp', icon:'pen',
         zh:['Anyway.','匿名记录日常的小社区，没有点赞，也没有粉丝数。'],
         en:['Anyway.','An anonymous place to write down your day. No likes, no follower counts.'] },
-      { url:'https://evermory.yaming.dev/', host:'evermory.yaming.dev', icon:'heart',
+      { url:'https://evermory.yaming.dev/', host:'evermory.yaming.dev', img:'img/projects/evermory.webp', icon:'heart',
         zh:['念念 Evermory','为离开的宠物和亲人建一个安静的纪念空间。'],
         en:['Evermory','A quiet memorial space for pets and loved ones who have passed.'] },
-      { url:'https://quiz.yaming.dev/', host:'quiz.yaming.dev', icon:'book',
+      { url:'https://quiz.yaming.dev/', host:'quiz.yaming.dev', img:'img/projects/quiz.webp', icon:'book',
         zh:['刷题练习','编程、云原生和常识题库，按难度挑题练。'],
         en:['Quiz Practice','Quizzes on programming, cloud and general knowledge, sorted by difficulty.'] }
     ];
@@ -1046,6 +1052,11 @@
     mq.innerHTML = mHtml + mHtml;
 
     /* ---------------- projects ---------------- */
+    function shot(p) {
+      return '<img loading="lazy" decoding="async" src="' + p.img + '" alt="' + esc(p.en[0]) + '"' +
+        (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>';
+    }
+
     var pg = document.getElementById('proj-grid');
     PROJECTS.forEach(function (p, i) {
       var el = document.createElement('a');
@@ -1054,8 +1065,7 @@
       el.dataset.delay = String(100 + (i % 2) * 100);
       el.href = p.url; el.target = '_blank'; el.rel = 'noopener';
       el.innerHTML =
-        '<div class="cover">' + svg(p.icon) +
-          '<span class="idx">' + String(i + 1).padStart(2, '0') + '</span><span class="host">' + p.host + '</span></div>' +
+        '<div class="cover shot">' + shot(p) + '</div>' +
         '<div class="pbody">' +
           '<div class="ptop"><h3><span class="lang-switch" data-zh="' + p.zh[0] + '" data-en="' + p.en[0] + '">' + p.en[0] + '</span></h3><span class="badge live">live</span></div>' +
           '<p><span class="lang-switch" data-zh="' + p.zh[1] + '" data-en="' + p.en[1] + '">' + p.en[1] + '</span></p>' +
@@ -1074,11 +1084,14 @@
       el.dataset.delay = String(100 + (i % 3) * 100);
       el.href = p.url; el.target = '_blank'; el.rel = 'noopener';
       el.innerHTML =
-        '<span class="mini-ic">' + svg(p.icon) + '</span>' +
-        '<span class="mini-body">' +
-          '<h4><span class="lang-switch" data-zh="' + p.zh[0] + '" data-en="' + p.en[0] + '">' + p.en[0] + '</span></h4>' +
-          '<p><span class="lang-switch" data-zh="' + p.zh[1] + '" data-en="' + p.en[1] + '">' + p.en[1] + '</span></p>' +
-          '<span class="host">' + p.host + ' →</span>' +
+        '<span class="mini-shot">' + shot(p) + '</span>' +
+        '<span class="mini-row">' +
+          '<span class="mini-ic">' + svg(p.icon) + '</span>' +
+          '<span class="mini-body">' +
+            '<h4><span class="lang-switch" data-zh="' + p.zh[0] + '" data-en="' + p.en[0] + '">' + p.en[0] + '</span></h4>' +
+            '<p><span class="lang-switch" data-zh="' + p.zh[1] + '" data-en="' + p.en[1] + '">' + p.en[1] + '</span></p>' +
+            '<span class="host">' + p.host + ' →</span>' +
+          '</span>' +
         '</span>';
       mg.appendChild(el);
     });
