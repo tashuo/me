@@ -135,13 +135,6 @@
     @keyframes blink{50%{opacity:0}}
     .lede{margin:22px auto 0;max-width:600px;font-size:17px;color:var(--fg-dim);line-height:1.75}
     .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:30px}
-    .status{
-      display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;padding:5px 14px 5px 10px;border-radius:999px;
-      border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:12px;color:var(--fg-dim);
-    }
-    .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--mint)}
-    .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:var(--mint);opacity:.35;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
-    @keyframes ping{0%{transform:scale(.6);opacity:.5}80%,100%{transform:scale(2);opacity:0}}
 
     /* ---- workspace scene ---- */
     .scene-wrap{width:100%;max-width:880px;margin:0 auto;position:relative}
@@ -448,7 +441,7 @@
 
     @media(prefers-reduced-motion:reduce){
       [data-anim],[data-anim].shown{opacity:1;animation:none!important}
-      .dot::after,.marquee-track,.tech.pop,.neon-desk,.neon-desk::before,.led,.steam i{animation:none!important}
+      .marquee-track,.tech.pop,.neon-desk,.neon-desk::before,.led,.steam i{animation:none!important}
       .fl{opacity:1}
     }
   </style>
@@ -489,10 +482,6 @@
       <div class="container">
         <div class="hero-inner">
           <div class="hero-copy">
-            <span class="status" data-anim="down">
-              <span class="dot"></span>
-              <span class="lang-switch" data-zh="当前开放合作与工作机会" data-en="Available for new opportunities">Available for new opportunities</span>
-            </span>
             <h2 class="greet" data-anim="up" data-delay="100"><span class="lang-switch" data-zh="Hello World! 我是" data-en="Hello World! I'm">Hello World! I'm</span></h2>
             <h1 class="name" data-anim="up" data-delay="200">Yaming</h1>
             <div class="role" data-anim="up" data-delay="300"><span id="typed"></span><span class="caret">_</span></div>
