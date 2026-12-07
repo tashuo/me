@@ -915,9 +915,6 @@
       pen:'<path d="M15.5 4.5l4 4L9 19H5v-4L15.5 4.5z"/><path d="M13 7l4 4"/>',
       heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
       post:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
-      toolbox:'<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M3 13h18"/>',
-      brain:'<path d="M12 5a3 3 0 0 0-6 0 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V5z"/><path d="M12 5a3 3 0 0 1 6 0 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/>',
-      layers:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17l9 4 9-4"/>',
       star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z" fill="currentColor" stroke="none"/>',
       gh:'<path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 18.8 4a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.8.1 4.7.4 4.7.4A4.9 4.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2 7.7c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-1 2.6V21"/>'
     };
@@ -967,21 +964,21 @@
 
     var STORE = 'https://chromewebstore.google.com/detail/';
     var EXTENSIONS = [
-      { id:'spacekit/noicdhpcgahghkoofjjadmjodgimocgm', icon:'toolbox', rating:'5.0',
+      { id:'spacekit/noicdhpcgahghkoofjjadmjodgimocgm', img:'img/extensions/spacekit.webp', rating:'5.0',
         repo:'https://github.com/tashuo/spacekit', site:'https://spacekit.yaming.dev/',
         name:'SpaceKit',
         catZh:'开发者工具', catEn:'Developer Tools',
         zh:'57 个开发常用工具收进一个命令面板 —— JSON、编解码、JWT、各类格式化。完全本地运行，零网络请求，不收集任何数据。',
         en:'57 developer tools behind one command palette — JSON, codecs, JWT, formatters and more. Runs entirely on-device: zero network, zero data collection.',
         tags:['Command Palette','Local-first','Open Source'] },
-      { id:'spacemind/baignlbmmjeknihokhdcbkgjolmddmfh', icon:'brain', rating:'5.0',
+      { id:'spacemind/baignlbmmjeknihokhdcbkgjolmddmfh', img:'img/extensions/spacemind.webp', rating:'5.0',
         repo:'https://github.com/tashuo/spacemind',
         name:'SpaceMind',
         catZh:'效率 / 规划', catEn:'Workflow & Planning',
         zh:'把 ChatGPT、Claude、Gemini、DeepSeek、Mistral 的对话按项目归入命名空间。侧边栏实时捕获、全文检索（支持中文分词）、官方导出包 ZIP 导入。数据只存在浏览器本地。',
         en:'Files your ChatGPT, Claude, Gemini, DeepSeek and Mistral threads into named project spaces. Real-time sidebar capture, full-text search with CJK tokenization, ZIP import of official exports — all in local IndexedDB.',
         tags:['IndexedDB','5 AI platforms','MIT'] },
-      { id:'spacetab/eibplkakglandhanadkmbhifedkhdmhf', icon:'layers', rating:'5.0',
+      { id:'spacetab/eibplkakglandhanadkmbhifedkhdmhf', img:'img/extensions/spacetab.webp', rating:'5.0',
         repo:'https://github.com/tashuo/spacetab',
         name:'SpaceTab',
         catZh:'效率 / 规划', catEn:'Workflow & Planning',
@@ -1104,9 +1101,7 @@
       el.dataset.anim = 'up';
       el.dataset.delay = String(100 + i * 100);
       el.innerHTML =
-        '<div class="cover">' + svg(x.icon) +
-          '<span class="idx">' + String(i + 1).padStart(2, '0') + '</span>' +
-          '<span class="host">chrome web store</span></div>' +
+        '<div class="cover shot">' + shot({ img: x.img, en: [x.name] }) + '</div>' +
         '<div class="pbody">' +
           '<div class="ptop"><h3>' + x.name + '</h3>' +
             '<span class="rating">' + svg('star') + x.rating + '</span></div>' +
